@@ -1506,7 +1506,7 @@ table.tbl tr.sim-failed td { background: rgba(159, 18, 57, 0.24); }
 .sim-toggle input { width: 15px; height: 15px; cursor: pointer; accent-color: #e11d48; }
 .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; display: inline-block; }
 .small { font-size: 11px; color: #94a3b8; }
-.empty { text-align: center; padding: 36px 16px; color: #94a3b8; font-size: 13.5px; line-height: 1.8; }
+.empty-state { text-align: center; padding: 36px 16px; color: #94a3b8; font-size: 13.5px; line-height: 1.8; }
 .src { padding: 2px 9px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; font-size: 11px; }
 .src.ok { border-color: rgba(34,197,94,.5); color: #86efac; }
 .src.miss { border-color: rgba(244,63,94,.5); color: #fda4af; }
@@ -1596,7 +1596,7 @@ table.tbl tr.sim-failed td { background: rgba(159, 18, 57, 0.24); }
 
         if (uiState.activeTab === 'recommended') {
             const list = analysis.recommended.filter((r) => matchSearch(r.course));
-            if (!list.length) return `<div class="empty">موردی برای نمایش یافت نشد.</div>`;
+            if (!list.length) return `<div class="empty-state">موردی برای نمایش یافت نشد.</div>`;
             return `
 <div class="table-wrap"><table class="tbl">
 <thead><tr><th>دلیل / دسته</th><th>کد</th><th>نام درس</th><th>نوع</th><th>واحد</th><th>وضعیت پیش‌نیاز</th><th>سبد / توضیحات</th></tr></thead>
@@ -1657,7 +1657,7 @@ ${list
         );
 
         if (!rows.length) {
-            return `<div class="empty">در این تب موردی مطابق جستجو پیدا نشد.</div>`;
+            return `<div class="empty-state">در این تب موردی مطابق جستجو پیدا نشد.</div>`;
         }
 
         const showSimCol = uiState.activeTab === 'in_progress' || uiState.activeTab === 'remaining';
@@ -1739,7 +1739,7 @@ ${rows
         let bodyHtml = '';
         if (!hasAny) {
             bodyHtml = `
-                <div class="empty">
+                <div class="empty-state">
                     <p style="font-size:15px;color:#f8fafc;margin-bottom:8px;">هنوز داده‌ای ذخیره نشده است.</p>
                     <p>روی دکمه <strong>«↻ دریافت و تحلیل خودکار»</strong> کلیک کن تا هر سه بخش (<em>دروس رشته</em>، <em>کارنامه ستونی</em> و <em>چاپ انتخاب واحد</em>) به‌صورت بی‌صدا در پس‌زمینه خوانده شوند—بدون اینکه صفحه فعلی بوستان عوض شود.</p>
                 </div>`;
